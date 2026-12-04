@@ -1,5 +1,7 @@
 # Concentration of the number of stable matchings in a random market
 
+A working paper is forthcoming.
+
 Consider a one-to-one market with two sides of size *n*. Everyone ranks all potential partners, independently and uniformly. An assignment is stable if there is no pair who would both prefer each other to their assigned partners. Write $S_n$ for the number of stable complete assignments and $\mu_n=\mathbb E[S_n]$ for its mean under this same law.
 
 **Result.** $\mathbb E\lvert S_n/\mu_n-1\rvert\to0$. In particular, for every fixed $\delta>0$, the probability that $|S_n/\mu_n-1|\ge\delta$ tends to zero. For example, the probability of a market having fewer than 90% or more than 110% of the mean goes to zero. The assertion concerns relative deviations as the market grows, not how fast they vanish.

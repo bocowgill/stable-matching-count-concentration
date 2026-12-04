@@ -12,6 +12,7 @@ project:
     tends to zero. We also prove that log(S_n/mu_n), without further rescaling,
     cannot converge in distribution to any Gaussian law of positive variance.
     The result does not determine the distribution of fluctuations on a finer scale.
+    A working paper is forthcoming.
   authors: ["Bo Cowgill"]
   responsible_maintainers: ["Bo Cowgill"]
   license: "Apache-2.0"
