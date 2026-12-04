@@ -1,0 +1,17 @@
+name: Palomar mechanical preflight
+on:
+  push:
+    branches: [codex/palomar-preflight-84508b9]
+permissions:
+  contents: read
+jobs:
+  preflight:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@351a8fde2398f75215fc3e4ada37061d0ef4f151
+    with:
+      repository: bocowgill/stable-matching-count-concentration
+      commit: '84508b907c1464739206fe52e2681bdefe3b3984'
+      pipeline_commit: '351a8fde2398f75215fc3e4ada37061d0ef4f151'
+      request_id: 'smc84508b907'
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"comparator_config_path":"comparator.json","authorization_relationship":"I am a responsible author or maintainer"}'
