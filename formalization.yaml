@@ -1,0 +1,112 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: "v0.4"
+
+project:
+  name: "Concentration of the number of stable matchings in a random market"
+  description: >-
+    Consider two sides of size n, with each participant independently drawing
+    a uniform strict ranking of the other side. Let S_n be the number of stable
+    complete matchings and let mu_n be its expectation. We prove that the mean
+    absolute deviation of S_n/mu_n from one tends to zero. Thus, for every
+    fixed positive relative error, the probability of an error that large
+    tends to zero. We also prove that log(S_n/mu_n), without further rescaling,
+    cannot converge in distribution to any Gaussian law of positive variance.
+    The result does not determine the distribution of fluctuations on a finer scale.
+  authors: ["Bo Cowgill"]
+  responsible_maintainers: ["Bo Cowgill"]
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.PR", "math.CO"]
+  msc2020: ["60C05", "05C70"]
+
+sources:
+  - title: "Concentration of the Number of Stable Matchings"
+    type: "other"
+    relationship: "formalizes"
+    location: "Unpublished proof manuscript, 3 December 2026, main theorem"
+    note: >-
+      Source for the truncation argument and the concentration theorem. The Gaussian
+      exclusion is recorded here as a separate corollary of concentration. The complete
+      Lean proof is in this repository; the manuscript is not needed to check it.
+  - title: "The Average Number of Stable Matchings"
+    authors: ["Boris Pittel"]
+    id: "https://doi.org/10.1137/0402048"
+    type: "paper"
+    relationship: "formalizes"
+    note: "Supplies the first-moment asymptotic, proved within the development rather than assumed."
+  - title: "On the Likely Number of Stable Marriages"
+    authors: ["Craig Lennon"]
+    id: "https://etd.ohiolink.edu/acprod/odb_etd/ws/send_file/send?accession=osu1194991095&disposition=inline"
+    location: "Ohio State dissertation (2007), Chapter 5, especially (5.2.23) and (5.3.16)"
+    type: "other"
+    relationship: "adapts"
+    note: "Comparable-pair estimates. The formal proof derives the upper coefficient it needs; the matching lower bound then follows within the development."
+  - title: "On the Likely Number of Solutions for the Stable Marriage Problem"
+    authors: ["Craig Lennon", "Boris Pittel"]
+    id: "https://doi.org/10.1017/S0963548308009607"
+    type: "paper"
+    relationship: "background"
+    note: "Second-moment analysis for the full count; the present concentration result is not a claim of vanishing variance."
+  - title: "Statistics of stable marriages"
+    authors: ["Michael Dzierzawa", "Marie-José Oméro"]
+    id: "https://arxiv.org/abs/cond-mat/0007321"
+    type: "paper"
+    relationship: "background"
+    note: "Numerical comparison with a lognormal distribution, not the precise limiting assertion excluded here."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/commit/d2b6fdbe08ce4ca17d2c7f328f32c27115f5f6d6"
+    relationship: "builds-on"
+    note: "Finite stable-marriage model and uniform profile distribution."
+  - id: "https://palomar-registry.org/entry?id=PALOMAR-2026-11-07-000001&version=3"
+    relationship: "builds-on"
+    note: "Earlier Lennon–Pittel lower-tail formalization. The development shares score and pair-count techniques; its earlier lower-tail theorem is not an assumption here."
+  - id: "https://palomar-registry.org/entry?id=PALOMAR-2026-11-27-000048&version=2"
+    relationship: "other"
+    note: "Bo Cowgill and Will Cook's related quantitative bound for the lower tail at small fixed multiples of n log n. This entry instead proves two-sided concentration at the mean."
+
+status:
+  scope: "Balanced one-to-one markets with complete, strict, independently uniform rankings. No convergence rate, variance concentration, or rescaled central limit theorem is asserted."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "StableMatchingCount.concentration"
+      file: "Solution.lean"
+      comparator_config: "comparator.json"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    - declaration: "StableMatchingCount.no_fixed_lognormal_limit"
+      file: "Solution.lean"
+      comparator_config: "comparator.json"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      framework: "OpenAI Codex"
+      tool_setup: >-
+        OpenAI Codex helped formalize the proof in Lean. Its assistance included
+        developing and checking proof arguments, porting the Lean code, and
+        preparing the submission package.
+  notes: "Historical model identifiers and budgets for all earlier stages are not recorded here."
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    Both results built with warnings treated as errors on Lean 4.35.0. Local Comparator
+    accepted both declarations with the Lean, NanoDa, and con-ron kernels, using trusted
+    exports with sandboxing disabled on macOS. This is not official registry verification
+    or external human review.
+    Proof admission counts refer to the Solution and its dependencies; Challenge
+    contains only the two intentional statement placeholders.
+
+fidelity:
+  divergences: >-
+    Rankings arise from all possible permutations independently for each participant,
+    represented by the uniform law on full profiles. Expectation and deviation use
+    that same law. The Gaussian assertion concerns a fixed mean and strictly positive
+    fixed variance for the logarithm of the ratio; it is not about standardized log counts.
+    The Gaussian exclusion is a consequence, not a second concentration estimate.

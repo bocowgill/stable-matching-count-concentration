@@ -1,0 +1,7 @@
+The finite stable-marriage model is adapted from the Formal Conjectures project
+(https://github.com/google-deepmind/formal-conjectures,
+commit d2b6fdbe08ce4ca17d2c7f328f32c27115f5f6d6). Its copyright and
+Apache-2.0 notice are preserved in the model and Challenge files.
+This version adapts the finite uniform probability mass function to Lean 4.35.
+The project uses Lean and mathlib; dependency source is not vendored here.
+See formalization.yaml for mathematical sources and related formalizations.
